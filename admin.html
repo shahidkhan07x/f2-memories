@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F2 Memories — Admin</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ════ NAVBAR ════ -->
+<nav class="admin-nav">
+  <div class="admin-nav-left">
+    <div class="admin-logo grad-text">F2 Memories</div>
+    <span class="admin-pill">Admin</span>
+  </div>
+  <div class="admin-nav-right">
+    <button class="theme-toggle" id="theme-btn" title="Toggle theme">☀️</button>
+    <a class="btn-view" href="index.html">
+      <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+      View Site
+    </a>
+  </div>
+</nav>
+
+<!-- ════ CONTENT ════ -->
+<div class="admin-wrap">
+
+  <!-- ── HOW IT WORKS BANNER ── -->
+  <div class="info-banner" id="download-hint" style="display:none">
+    <div class="info-banner-icon">💡</div>
+    <div>
+      <strong>Changes need to be committed to GitHub.</strong><br>
+      After adding or removing events, click <strong>"Download events.json"</strong> below, then replace
+      <code>data/events.json</code> in your repository. If you added a new event with a thumbnail, also
+      add the image to the <code>thumbnails/</code> folder.
+    </div>
+  </div>
+
+  <!-- ── SECTION 1: Hero Background ── -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <div class="panel-icon">🎬</div>
+        <div>
+          <div class="panel-title">Hero Background</div>
+          <div class="panel-sub">Upload a video or image for the home screen hero (stored locally in browser)</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="bg-layout">
+        <div class="preview-box" id="bg-preview">
+          <div class="preview-badge">Default canvas</div>
+          <div class="preview-empty">
+            <div class="preview-empty-icon">🎨</div>
+            <div class="preview-empty-label">Canvas Animation</div>
+          </div>
+        </div>
+        <div class="bg-controls">
+          <input type="file" id="bg-input" accept="video/*,image/*" style="display:none" onchange="handleBgInput(event)">
+          <div class="upload-drop" id="bg-drop-zone" onclick="document.getElementById('bg-input').click()">
+            <div class="upload-drop-icon">📁</div>
+            <div class="upload-drop-text"><strong>Click to upload</strong> or drag &amp; drop</div>
+            <div class="upload-drop-hint">MP4, WebM · JPG, PNG, WebP</div>
+          </div>
+          <button class="btn-clear" onclick="clearBg()">
+            <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10M12 2L2 12"/></svg>
+            Reset to default canvas
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: Add Event ── -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <div class="panel-icon">➕</div>
+        <div>
+          <div class="panel-title">Add New Event</div>
+          <div class="panel-sub">Fill in the details and save. Then download &amp; commit events.json.</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="form-grid">
+
+        <div class="field full">
+          <label>Thumbnail Image</label>
+          <input type="file" id="thumb-input" accept="image/*" style="display:none" onchange="handleThumbInput(event)">
+          <div class="thumb-drop" id="thumb-drop" onclick="document.getElementById('thumb-input').click()">
+            <div class="thumb-drop-inner" id="thumb-inner">
+              <div class="thumb-drop-icon">🖼</div>
+              <div class="thumb-drop-hint">Click to upload thumbnail</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Event Name</label>
+          <input type="text" id="inp-name" placeholder="e.g. Eid 2024, Araku Trip…">
+        </div>
+
+        <div class="field">
+          <label>Telegram / YouTube Link</label>
+          <input type="url" id="inp-link" placeholder="https://t.me/… or https://youtu.be/…">
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-reset" onclick="resetForm()">Clear</button>
+          <button class="btn-save" onclick="addEvent()">
+            <svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg>
+            Save Event
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: Manage Events ── -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-head-left">
+        <div class="panel-icon">📋</div>
+        <div>
+          <div class="panel-title">Manage Events</div>
+          <div class="panel-sub">Reorder, remove, and review all events</div>
+        </div>
+      </div>
+      <button class="btn-save" onclick="downloadEventsJson()" style="padding:9px 18px;font-size:12px;">
+        <svg viewBox="0 0 14 14"><path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="#1a0d00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        Download events.json
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="manager-bar">
+        <div class="manager-search">
+          <div class="search-wrap">
+            <svg class="s-icon" viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M11 11l3 3"/></svg>
+            <input class="search-input" id="manager-search" type="text" placeholder="Search events…">
+          </div>
+        </div>
+        <div class="manager-count" id="manager-count"></div>
+      </div>
+      <div class="events-list" id="events-list">
+        <div class="no-events"><div class="no-events-icon">⏳</div><div class="no-events-text">Loading…</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.admin-wrap -->
+
+<!-- CONFIRM DELETE -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title">Remove Event?</div>
+    <p class="confirm-desc">Are you sure you want to remove <strong id="confirm-name"></strong>? Download events.json after to save changes.</p>
+    <div class="confirm-actions">
+      <button class="btn-confirm-cancel" onclick="cancelDel()">Cancel</button>
+      <button class="btn-confirm-del" onclick="executeDel()">Yes, Remove</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/storage.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

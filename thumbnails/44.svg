@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d0c14"/>
+      <stop offset="100%" style="stop-color:#1a1628"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8b96a"/>
+      <stop offset="100%" style="stop-color:#c9923a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="0" y="0" width="640" height="360" fill="rgba(232,185,106,0.03)"/>
+  <!-- decorative circles -->
+  <circle cx="80" cy="80" r="120" fill="rgba(232,185,106,0.04)"/>
+  <circle cx="560" cy="280" r="100" fill="rgba(120,90,200,0.05)"/>
+  <!-- F2 text -->
+  <text x="320" y="175" font-family="Georgia,serif" font-size="96" font-weight="bold"
+    fill="url(#gold)" text-anchor="middle" opacity="0.9">F2</text>
+  <!-- MEMORIES text -->
+  <text x="320" y="225" font-family="Georgia,serif" font-size="22" font-weight="400"
+    fill="#e8b96a" text-anchor="middle" letter-spacing="8" opacity="0.6">MEMORIES</text>
+  <!-- bottom line -->
+  <line x1="240" y1="245" x2="400" y2="245" stroke="#e8b96a" stroke-width="1" opacity="0.25"/>
+</svg>

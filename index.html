@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F2 Memories</title>
+  <meta name="description" content="Our family memories — every gathering, every smile.">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ════ SPLASH ════ -->
+<div id="splash">
+  <div class="sp-particles" id="sparticles"></div>
+  <div class="splash-wrap">
+    <div class="splash-f2">F2</div>
+    <div class="splash-sub">Memories</div>
+    <div class="splash-line"></div>
+    <div class="splash-tagline">Every moment, forever</div>
+    <div class="splash-loader">
+      <div class="splash-bar"><div class="splash-prog"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ APP ════ -->
+<div id="app">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo grad-text">F2 Memories</div>
+    <div class="nav-center">
+      <div class="search-wrap">
+        <svg class="s-icon" viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M11 11l3 3"/></svg>
+        <input class="search-input" id="nav-search" type="text" placeholder="Search events…" autocomplete="off">
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="theme-btn" title="Toggle theme">☀️</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg"><canvas id="heroCanvas"></canvas></div>
+    <div class="hero-grad"></div>
+    <div class="hero-side"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span>Family Collection</div>
+      <h1 class="hero-title"><span class="grad-text">F2 Memories</span></h1>
+      <p class="hero-desc">Our cherished gatherings, captured and preserved.<br>Every celebration, every smile — in one place.</p>
+      <button class="hero-btn" onclick="scrollToContent()">
+        <svg viewBox="0 0 16 16"><path d="M3 2l11 6-11 6V2z"/></svg>
+        Browse All Events
+      </button>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+
+  <div class="main-content" id="main-content">
+    <div class="section-header">
+      <div class="section-title">All Events <span class="event-count" id="event-count"></span></div>
+      <div class="section-search">
+        <div class="search-wrap">
+          <svg class="s-icon" viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M11 11l3 3"/></svg>
+          <input class="search-input" id="grid-search" type="text" placeholder="Search events…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+    <div class="events-grid" id="events-grid">
+      <div class="empty-state"><div class="empty-icon">⏳</div><p class="empty-text">Loading…</p></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-logo">F2 Memories</div>
+    <div class="footer-copy">Made with love for the family ♥</div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Keep both search bars in sync
+  ['nav-search','grid-search'].forEach(id => {
+    document.getElementById(id).addEventListener('input', e => {
+      ['nav-search','grid-search'].forEach(oid => {
+        if (oid !== id) document.getElementById(oid).value = e.target.value;
+      });
+      filterAndRender(e.target.value);
+    });
+  });
+</script>
+</body>
+</html>
